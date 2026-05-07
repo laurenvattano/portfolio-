@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lauren Vattano — Marketing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F4EE;
+    --ink: #1A1612;
+    --warm: #C8A96E;
+    --warm-light: #EAD9B8;
+    --muted: #7A6F62;
+    --border: rgba(26,22,18,0.12);
+    --page-max: 900px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(247,244,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+  }
+  .inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* DIVIDER */
+  .rule {
+    width: 48px;
+    height: 1px;
+    background: var(--warm);
+    margin-bottom: 28px;
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  /* ── PAGE 1: COVER ── */
+  #cover {
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  #cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.15);
+  }
+  #cover::after {
+    content: '';
+    position: absolute;
+    bottom: 60px; right: 80px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.10);
+  }
+  .cover-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    width: 100%;
+  }
+  .cover-tag {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .cover-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .cover-name em {
+    font-style: italic;
+    color: var(--warm);
+  }
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: rgba(247,244,238,0.6);
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: rgba(247,244,238,0.5);
+    font-weight: 300;
+  }
+  .cover-meta-item a {
+    color: rgba(247,244,238,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .cover-meta-item a:hover { color: var(--warm); }
+  .cover-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 48px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cover-scroll::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: rgba(247,244,238,0.2);
+  }
+
+  /* ── PAGE 2: ABOUT ── */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .about-bio {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .about-bio em { font-style: italic; color: var(--warm); }
+  .about-right {}
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-box {
+    border: 0.5px solid var(--border);
+    padding: 20px;
+    border-radius: 2px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--warm);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .honors-list { list-style: none; }
+  .honors-list li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .honors-list li::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--warm);
+    flex-shrink: 0;
+  }
+
+  /* ── PAGE 3: EXPERIENCE ── */
+  #experience { background: #EFEBE2; }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+  }
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .exp-company {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm);
+    font-weight: 500;
+  }
+  .exp-date {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-align: right;
+    padding-top: 8px;
+  }
+  .exp-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #3D3328;
+    padding: 10px 0;
+    border-bottom: 0.5px solid rgba(26,22,18,0.08);
+    padding-left: 18px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--warm);
+  }
+  .exp-tags { margin-top: 8px; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm);
+    border: 0.5px solid var(--warm);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin: 4px 4px 0 0;
+  }
+  .highlight-box {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 32px;
+    border-radius: 2px;
+  }
+  .highlight-box .h-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 16px;
+  }
+  .highlight-box .h-stat {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .highlight-box .h-desc {
+    font-size: 13px;
+    color: rgba(247,244,238,0.5);
+    margin-bottom: 24px;
+  }
+
+  /* ── PAGE 4: PROJECT ── */
+  #project { background: var(--cream); }
+  .project-header {
+    margin-bottom: 48px;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .project-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .case-card {
+    border: 0.5px solid var(--border);
+    padding: 24px;
+    border-radius: 2px;
+  }
+  .case-card-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .case-card-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .case-card-text strong {
+    display: block;
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .course-banner {
+    background: var(--ink);
+    padding: 28px 32px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .course-banner-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--cream);
+    font-style: italic;
+  }
+  .course-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .course-chip {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 5px 14px;
+    border: 0.5px solid rgba(200,169,110,0.4);
+    color: var(--warm);
+    border-radius: 20px;
+  }
+
+  /* ── PAGE 5: SKILLS ── */
+  #skills { background: var(--ink); color: var(--cream); }
+  #skills .rule { background: var(--warm); }
+  #skills .section-label { color: var(--warm); }
+  .skills-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 48px;
+    line-height: 1.2;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .skill-category {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 0.5px solid rgba(247,244,238,0.08);
+  }
+  .skill-name {
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 300;
+  }
+  .skill-bar-wrap {
+    width: 120px;
+    height: 2px;
+    background: rgba(247,244,238,0.1);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .skill-bar {
+    height: 100%;
+    background: var(--warm);
+    border-radius: 1px;
+  }
+  .extracurriculars {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 0.5px solid rgba(247,244,238,0.1);
+  }
+  .extra-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 24px;
+  }
+  .extra-card {
+    border: 0.5px solid rgba(247,244,238,0.1);
+    padding: 24px;
+    border-radius: 2px;
+  }
+  .extra-org {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .extra-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .extra-desc {
+    font-size: 13px;
+    color: rgba(247,244,238,0.45);
+    line-height: 1.6;
+  }
+
+  /* ── PAGE 6: CONTACT ── */
+  #contact { background: #EFEBE2; }
+  .contact-inner { text-align: center; max-width: 640px; margin: 0 auto; }
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .contact-headline em { font-style: italic; color: var(--warm); }
+  .contact-tagline {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--warm); }
+  .contact-link-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warm);
+    font-weight: 500;
+  }
+  .contact-link-value {
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .contact-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+  }
+  .contact-footer {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 680px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 100px 20px 60px; }
+    .about-grid, .exp-body, .case-grid, .skills-grid, .extra-grid { grid-template-columns: 1fr; gap: 28px; }
+    .cover-name { font-size: 48px; }
+    .contact-links { gap: 24px; }
+    .contact-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Lauren Vattano</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#project">Projects</a>
+    <a href="#casestudy">Case Study</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE 1: COVER -->
+<section id="cover">
+  <div class="cover-inner">
+    <p class="cover-tag">Marketing Portfolio · 2025</p>
+    <h1 class="cover-name">Lauren<br><em>Vattano</em></h1>
+    <p class="cover-title">Marketing Student & Digital Strategist</p>
+    <div class="cover-meta">
+      <span class="cover-meta-item">Boulder, CO</span>
+      <span class="cover-meta-item"><a href="mailto:lauren.vattano@colorado.edu">lauren.vattano@colorado.edu</a></span>
+      <span class="cover-meta-item">970-231-9922</span>
+      <span class="cover-meta-item"><a href="https://www.linkedin.com/in/laurenvattano" target="_blank">linkedin.com/in/laurenvattano</a></span>
+    </div>
+  </div>
+  <div class="cover-scroll">Scroll to explore</div>
+</section>
+
+<!-- PAGE 2: ABOUT -->
+<section id="about">
+  <div class="inner fade-up">
+    <p class="section-label">About me</p>
+    <div class="rule"></div>
+    <div class="about-grid">
+      <div>
+        <p class="about-bio">
+          I'm a marketing student at the <em>University of Colorado Boulder's Leeds School of Business</em>, with hands-on experience in digital marketing, property marketing, and campaign strategy. I've studied internationally in <em>Barcelona</em> and bring a data-informed, creative approach to every brand challenge.
+        </p>
+      </div>
+      <div class="about-right">
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-num">3.7</div>
+            <div class="stat-label">GPA · Leeds School of Business</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">2027</div>
+            <div class="stat-label">Expected graduation</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">BCN</div>
+            <div class="stat-label">Spring 2026 study abroad</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Marketing internship completed</div>
+          </div>
+        </div>
+        <ul class="honors-list">
+          <li>Leeds Honors Program</li>
+          <li>Dean's List, 2023–present</li>
+          <li>CU Esteemed Scholars – Hale Scholarship</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3: EXPERIENCE -->
+<section id="experience">
+  <div class="inner fade-up">
+    <p class="section-label">Work experience</p>
+    <div class="rule"></div>
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">Tucker Properties</div>
+        <h2 class="exp-role">Property Management<br>Marketing Intern</h2>
+      </div>
+      <div class="exp-date">June 2025 – August 2025<br>Fort Collins, CO</div>
+    </div>
+    <div class="exp-body">
+      <div>
+        <ul class="exp-bullets">
+          <li>Developed and optimized property listings across digital platforms, increasing visibility and supporting leasing efforts</li>
+          <li>Conducted property showings for prospective tenants, effectively communicating value propositions and driving occupancy</li>
+          <li>Collaborated on marketing initiatives to attract and convert prospective tenants, contributing to leasing goals and brand presence</li>
+        </ul>
+        <div class="exp-tags" style="margin-top: 20px;">
+          <span class="tag">Digital Marketing</span>
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Canva</span>
+          <span class="tag">Lead Generation</span>
+        </div>
+      </div>
+      <div>
+        <div class="highlight-box">
+          <div class="h-label">Key focus areas</div>
+          <div class="h-stat">Digital</div>
+          <div class="h-desc">Platform listing optimization</div>
+          <div class="h-stat">Tenant</div>
+          <div class="h-desc">Value proposition & conversion</div>
+          <div class="h-stat">Brand</div>
+          <div class="h-desc">Marketing initiative collaboration</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4: PROJECT / COURSEWORK -->
+<section id="project">
+  <div class="inner fade-up">
+    <p class="section-label">Academic work</p>
+    <div class="rule"></div>
+    <div class="project-header">
+      <h2 class="project-title">Relevant Coursework<br>& Projects</h2>
+      <p class="project-sub">University of Colorado Boulder · Leeds School of Business</p>
+    </div>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-card-label">Course</div>
+        <div class="case-card-text">
+          <strong>Buyer Behavior</strong>
+          Analyzed consumer decision-making processes and psychological drivers behind purchasing decisions.
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-label">Course</div>
+        <div class="case-card-text">
+          <strong>Market Research</strong>
+          Designed and conducted research studies using surveys, data analysis, and insight synthesis.
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-label">Course</div>
+        <div class="case-card-text">
+          <strong>International Marketing</strong>
+          Studied global market entry strategies, cross-cultural communication, and international brand positioning.
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-label">Course</div>
+        <div class="case-card-text">
+          <strong>Product Strategy</strong>
+          Developed go-to-market frameworks, product lifecycle analysis, and competitive positioning.
+        </div>
+      </div>
+      <div class="case-card" style="border-color: var(--warm);">
+        <div class="case-card-label">International Experience</div>
+        <div class="case-card-text">
+          <strong>Barcelona, Spain · Spring 2026</strong>
+          Applied international marketing concepts in a real-world European business context during semester abroad.
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-label">Leadership</div>
+        <div class="case-card-text">
+          <strong>Academic Excellence Coordinator</strong>
+          Designed structured study plans and led academic support initiatives for 100+ chapter members.
+        </div>
+      </div>
+    </div>
+    <div class="course-banner">
+      <p class="course-banner-text">"Data-informed. Creatively driven. Globally aware."</p>
+      <div class="course-chips">
+        <span class="course-chip">Consumer insights</span>
+        <span class="course-chip">Campaign strategy</span>
+        <span class="course-chip">Brand positioning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4B: CASE STUDY -->
+<section id="casestudy" style="background: var(--ink); color: var(--cream); min-height: auto; padding: 100px 48px 100px;">
+  <div class="inner fade-up">
+    <p class="section-label" style="color: var(--warm);">Case study</p>
+    <div class="rule"></div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-bottom: 56px;">
+      <div>
+        <p style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,244,238,0.4); margin-bottom: 12px;">Tucker Properties · Summer 2025</p>
+        <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; line-height: 1.15; margin-bottom: 20px; color: var(--cream);">Increasing Tenant<br><em style="font-style: italic; color: var(--warm);">Lead Volume</em><br>Through Digital Listings</h2>
+        <p style="font-size: 14px; color: rgba(247,244,238,0.55); line-height: 1.8; margin-bottom: 24px;">A focused digital marketing initiative to improve listing visibility, attract qualified prospective tenants, and support leasing goals during peak summer rental season in Fort Collins, CO.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span style="font-size: 11px; border: 0.5px solid rgba(200,169,110,0.5); color: var(--warm); padding: 4px 12px; border-radius: 20px; letter-spacing: 0.08em;">Meta Ads Manager</span>
+          <span style="font-size: 11px; border: 0.5px solid rgba(200,169,110,0.5); color: var(--warm); padding: 4px 12px; border-radius: 20px; letter-spacing: 0.08em;">Canva</span>
+          <span style="font-size: 11px; border: 0.5px solid rgba(200,169,110,0.5); color: var(--warm); padding: 4px 12px; border-radius: 20px; letter-spacing: 0.08em;">Digital Platforms</span>
+          <span style="font-size: 11px; border: 0.5px solid rgba(200,169,110,0.5); color: var(--warm); padding: 4px 12px; border-radius: 20px; letter-spacing: 0.08em;">Content Strategy</span>
+        </div>
+      </div>
+      <div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div style="background: rgba(247,244,238,0.05); border: 0.5px solid rgba(247,244,238,0.1); border-radius: 2px; padding: 20px;">
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: var(--warm); line-height: 1;">3×</div>
+            <div style="font-size: 12px; color: rgba(247,244,238,0.4); margin-top: 4px;">More platforms targeted</div>
+          </div>
+          <div style="background: rgba(247,244,238,0.05); border: 0.5px solid rgba(247,244,238,0.1); border-radius: 2px; padding: 20px;">
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: var(--warm); line-height: 1;">↑</div>
+            <div style="font-size: 12px; color: rgba(247,244,238,0.4); margin-top: 4px;">Listing visibility & reach</div>
+          </div>
+          <div style="background: rgba(247,244,238,0.05); border: 0.5px solid rgba(247,244,238,0.1); border-radius: 2px; padding: 20px;">
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: var(--warm); line-height: 1;">10+</div>
+            <div style="font-size: 12px; color: rgba(247,244,238,0.4); margin-top: 4px;">Showings conducted</div>
+          </div>
+          <div style="background: rgba(247,244,238,0.05); border: 0.5px solid rgba(247,244,238,0.1); border-radius: 2px; padding: 20px;">
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: var(--warm); line-height: 1;">∑</div>
+            <div style="font-size: 12px; color: rgba(247,244,238,0.4); margin-top: 4px;">Contributed to leasing goals</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process steps -->
+    <div style="border-top: 0.5px solid rgba(247,244,238,0.1); padding-top: 40px; margin-bottom: 40px;">
+      <p style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm); font-weight: 500; margin-bottom: 28px;">Process</p>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;">
+        <div style="padding: 0 24px 0 0; border-right: 0.5px solid rgba(247,244,238,0.1);">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: rgba(247,244,238,0.1); line-height: 1; margin-bottom: 12px;">01</div>
+          <div style="font-size: 13px; font-weight: 500; color: var(--cream); margin-bottom: 8px;">Research & Audit</div>
+          <div style="font-size: 12px; color: rgba(247,244,238,0.4); line-height: 1.6;">Analyzed existing listings across platforms. Identified gaps in copy, imagery, and keyword optimization.</div>
+        </div>
+        <div style="padding: 0 24px; border-right: 0.5px solid rgba(247,244,238,0.1);">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: rgba(247,244,238,0.1); line-height: 1; margin-bottom: 12px;">02</div>
+          <div style="font-size: 13px; font-weight: 500; color: var(--cream); margin-bottom: 8px;">Content Creation</div>
+          <div style="font-size: 12px; color: rgba(247,244,238,0.4); line-height: 1.6;">Redesigned listing visuals in Canva. Rewrote descriptions to lead with tenant-centric value propositions.</div>
+        </div>
+        <div style="padding: 0 24px; border-right: 0.5px solid rgba(247,244,238,0.1);">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: rgba(247,244,238,0.1); line-height: 1; margin-bottom: 12px;">03</div>
+          <div style="font-size: 13px; font-weight: 500; color: var(--cream); margin-bottom: 8px;">Multi-Platform Launch</div>
+          <div style="font-size: 12px; color: rgba(247,244,238,0.4); line-height: 1.6;">Distributed optimized listings across Zillow, Facebook Marketplace, and company website with consistent messaging.</div>
+        </div>
+        <div style="padding: 0 0 0 24px;">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: rgba(247,244,238,0.1); line-height: 1; margin-bottom: 12px;">04</div>
+          <div style="font-size: 13px; font-weight: 500; color: var(--cream); margin-bottom: 8px;">Convert & Close</div>
+          <div style="font-size: 12px; color: rgba(247,244,238,0.4); line-height: 1.6;">Conducted in-person showings, communicated property value, and guided prospects through the leasing pipeline.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insight block -->
+    <div style="background: rgba(200,169,110,0.08); border: 0.5px solid rgba(200,169,110,0.25); border-radius: 2px; padding: 32px; display: flex; gap: 32px; align-items: flex-start;">
+      <div style="flex-shrink: 0; width: 3px; background: var(--warm); border-radius: 2px; align-self: stretch; min-height: 60px;"></div>
+      <div>
+        <p style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--warm); font-weight: 500; margin-bottom: 10px;">Key insight</p>
+        <p style="font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--cream); line-height: 1.6; font-style: italic;">"Prospective tenants respond faster when listings lead with lifestyle — not just square footage. Shifting listing copy to feature neighborhood, commute time, and community amenities improved inquiry quality over quantity."</p>
+        <p style="font-size: 12px; color: rgba(247,244,238,0.35); margin-top: 12px;">Observed during tenant showings and follow-up communications, Summer 2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5: SKILLS + EXTRACURRICULARS -->
+<section id="skills">
+  <div class="inner fade-up">
+    <p class="section-label">Skills & involvement</p>
+    <div class="rule"></div>
+    <h2 class="skills-title">Tools & expertise<br>I bring to the table</h2>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-category">Technical tools</div>
+        <div class="skill-item"><span class="skill-name">Canva</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Meta Ads Manager</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Excel (Pivot Tables, XLOOKUPs)</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Adobe Creative Suite</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Instagram & TikTok</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">LinkedIn</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+      </div>
+      <div>
+        <div class="skill-category">Marketing competencies</div>
+        <div class="skill-item"><span class="skill-name">Digital Marketing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Social Media Strategy</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Email & SMS Marketing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Data Analysis</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Project Management</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Market Research</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+      </div>
+    </div>
+    <div class="extracurriculars">
+      <div class="skill-category">Campus involvement</div>
+      <div class="extra-grid">
+        <div class="extra-card">
+          <div class="extra-org">Kappa Kappa Gamma</div>
+          <div class="extra-role">Academic Excellence Team Coordinator</div>
+          <div class="extra-desc">Lead academic support initiatives, design structured study plans, and connect members with university resources. Aug 2024–present.</div>
+        </div>
+        <div class="extra-card">
+          <div class="extra-org">Women in Business · CU Boulder</div>
+          <div class="extra-role">Member</div>
+          <div class="extra-desc">Participate in professional development workshops focused on marketing, networking, and career readiness. Aug 2024–present.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 6: CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="contact-inner fade-up">
+      <p class="section-label">Get in touch</p>
+      <div class="rule" style="margin: 0 auto 28px;"></div>
+      <h2 class="contact-headline">Let's work<br><em>together.</em></h2>
+      <p class="contact-tagline">I'm actively seeking marketing internships for Summer 2026. I'd love to bring creative, data-informed thinking to your team.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:lauren.vattano@colorado.edu">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">lauren.vattano@colorado.edu</span>
+        </a>
+        <div class="contact-divider"></div>
+        <a class="contact-link" href="tel:9702319922">
+          <span class="contact-link-label">Phone</span>
+          <span class="contact-link-value">970-231-9922</span>
+        </a>
+        <div class="contact-divider"></div>
+        <a class="contact-link" href="https://www.linkedin.com/in/laurenvattano" target="_blank">
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-value">laurenvattano</span>
+        </a>
+      </div>
+      <p class="contact-footer">University of Colorado Boulder · Leeds School of Business · Class of 2027</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
